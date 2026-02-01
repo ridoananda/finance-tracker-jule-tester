@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add New Transaction</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "Noto Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom styles to remove spinner from number input */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark min-h-screen flex flex-col overflow-x-hidden">
+<!-- Background Context (Simulated App Header) -->
+<!-- Opacity and blur added to simulate focus on the modal -->
+<header aria-hidden="true" class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e5e7eb] dark:border-b-[#283039] px-4 sm:px-10 py-3 bg-white dark:bg-[#111418] opacity-40 pointer-events-none select-none transition-opacity">
+<div class="flex items-center gap-4 text-[#111418] dark:text-white">
+<div class="size-8 sm:size-6 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]">account_balance_wallet</span>
+</div>
+<h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] hidden sm:block">FinanceTracker</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="hidden md:flex items-center gap-9">
+<a class="text-[#111418] dark:text-white text-sm font-medium leading-normal" href="index.html">Dashboard</a>
+<a class="text-[#111418] dark:text-white text-sm font-medium leading-normal" href="transactions.html">Transactions</a>
+<a class="text-[#111418] dark:text-white text-sm font-medium leading-normal" href="reports.html">Reports</a>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-gray-200 dark:border-gray-700" data-alt="User profile avatar gradient placeholder" style="background-image: linear-gradient(135deg, #2b8cee 0%, #101922 100%);"></div>
+</div>
+</header>
+<!-- Main Content Area / Modal Wrapper -->
+<!-- Negative margin pulls content up to overlap/center nicely -->
+<main class="flex-1 flex items-center justify-center p-4 z-10 -mt-[60px] backdrop-blur-[2px]">
+<!-- Modal Card -->
+<div class="w-full max-w-[520px] bg-white dark:bg-[#1c242e] rounded-xl shadow-2xl border border-[#e5e7eb] dark:border-[#283039] flex flex-col relative animate-[fadeIn_0.3s_ease-out]">
+<!-- Close Button -->
+<a href="index.html" aria-label="Close form" class="absolute top-4 right-4 p-2 text-gray-400 hover:text-gray-900 dark:hover:text-white rounded-full hover:bg-gray-100 dark:hover:bg-[#283039] transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50 flex items-center justify-center">
+<span class="material-symbols-outlined">close</span>
+</a>
+<!-- Card Header -->
+<div class="px-6 sm:px-8 pt-8 pb-2 text-center">
+<h1 class="text-[#111418] dark:text-white text-2xl font-bold leading-tight tracking-tight">Add Transaction</h1>
+<p class="text-gray-500 dark:text-[#9dabb9] text-sm mt-1">Record a new income or expense</p>
+</div>
+<!-- Form Body -->
+<form class="flex flex-col gap-6 px-6 sm:px-8 pb-8 pt-4">
+<!-- Type Toggle -->
+<div class="flex justify-center">
+<div class="flex w-full max-w-[320px] h-10 items-center justify-center rounded-lg bg-[#f0f2f4] dark:bg-[#283039] p-1 shadow-inner">
+<label class="flex-1 cursor-pointer h-full flex items-center justify-center rounded-md relative z-10">
+<input class="peer sr-only" name="type" type="radio" value="Income"/>
+<span class="w-full h-full flex items-center justify-center rounded-md text-sm font-medium text-gray-500 dark:text-[#9dabb9] peer-checked:bg-white dark:peer-checked:bg-[#111418] peer-checked:text-primary peer-checked:shadow-sm transition-all duration-200 select-none">Income</span>
+</label>
+<label class="flex-1 cursor-pointer h-full flex items-center justify-center rounded-md relative z-10">
+<input checked="" class="peer sr-only" name="type" type="radio" value="Expense"/>
+<span class="w-full h-full flex items-center justify-center rounded-md text-sm font-medium text-gray-500 dark:text-[#9dabb9] peer-checked:bg-white dark:peer-checked:bg-[#111418] peer-checked:text-primary peer-checked:shadow-sm transition-all duration-200 select-none">Expense</span>
+</label>
+</div>
+</div>
+<!-- Hero Amount Input -->
+<div class="flex flex-col items-center justify-center py-2 group">
+<label class="sr-only" for="amount">Amount</label>
+<div class="relative w-full flex justify-center items-baseline gap-1 border-b-2 border-transparent focus-within:border-primary transition-colors pb-2 hover:border-gray-200 dark:hover:border-gray-700">
+<span class="text-4xl sm:text-5xl font-bold text-gray-400 dark:text-gray-500 pointer-events-none tracking-tighter">$</span>
+<input autofocus="" class="block w-48 text-center bg-transparent border-none focus:ring-0 text-5xl sm:text-6xl font-extrabold text-[#111418] dark:text-white placeholder-gray-300 dark:placeholder-gray-700 p-0 leading-none tracking-tight" id="amount" placeholder="0.00" step="0.01" type="number"/>
+</div>
+</div>
+<!-- Grid Inputs (Category & Date) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<!-- Category -->
+<div class="flex flex-col gap-2">
+<label class="text-[#111418] dark:text-white text-sm font-semibold">Category</label>
+<div class="relative">
+<select class="w-full h-12 pl-11 pr-8 rounded-lg bg-[#f0f2f4] dark:bg-[#111418] border border-transparent hover:border-gray-300 dark:hover:border-gray-600 focus:border-primary focus:bg-white dark:focus:bg-[#0d1216] text-[#111418] dark:text-white text-base focus:ring-0 cursor-pointer appearance-none transition-all">
+<option disabled="" selected="" value="">Select category</option>
+<option value="food">Food &amp; Dining</option>
+<option value="transport">Transportation</option>
+<option value="shopping">Shopping</option>
+<option value="utilities">Utilities</option>
+<option value="housing">Housing</option>
+<option value="entertainment">Entertainment</option>
+<option value="health">Healthcare</option>
+</select>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none text-[22px]">category</span>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none text-[22px]">arrow_drop_down</span>
+</div>
+</div>
+<!-- Date -->
+<div class="flex flex-col gap-2">
+<label class="text-[#111418] dark:text-white text-sm font-semibold">Date</label>
+<div class="relative">
+<input class="w-full h-12 pl-11 pr-4 rounded-lg bg-[#f0f2f4] dark:bg-[#111418] border border-transparent hover:border-gray-300 dark:hover:border-gray-600 focus:border-primary focus:bg-white dark:focus:bg-[#0d1216] text-[#111418] dark:text-white text-base focus:ring-0 cursor-pointer transition-all" type="date" value="2023-10-24"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none text-[22px]">calendar_today</span>
+</div>
+</div>
+</div>
+<!-- Notes -->
+<div class="flex flex-col gap-2">
+<label class="text-[#111418] dark:text-white text-sm font-semibold">Notes <span class="text-gray-400 font-normal ml-1">(Optional)</span></label>
+<textarea class="w-full min-h-[80px] p-3 rounded-lg bg-[#f0f2f4] dark:bg-[#111418] border border-transparent hover:border-gray-300 dark:hover:border-gray-600 focus:border-primary focus:bg-white dark:focus:bg-[#0d1216] text-[#111418] dark:text-white text-base focus:ring-0 resize-none placeholder-gray-400 dark:placeholder-gray-600 transition-all" placeholder="Add a description..." rows="2"></textarea>
+</div>
+<!-- Action Button -->
+<div class="pt-2 flex flex-col gap-3">
+<a href="index.html" class="group relative w-full h-12 bg-primary hover:bg-blue-600 active:bg-blue-700 text-white font-bold rounded-lg transition-all shadow-lg hover:shadow-primary/30 flex items-center justify-center gap-2 overflow-hidden">
+<span class="material-symbols-outlined transition-transform group-hover:scale-110">check_circle</span>
+                        Save Transaction
+                    </a>
+<a href="index.html" class="w-full text-sm text-gray-500 dark:text-gray-400 hover:text-[#111418] dark:hover:text-white font-medium transition-colors py-2 text-center block">
+                        Cancel
+                    </a>
+</div>
+</form>
+</div>
+</main>
+</body></html>
